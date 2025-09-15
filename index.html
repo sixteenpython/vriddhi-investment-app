@@ -365,8 +365,12 @@
                     <span class="metric-value positive">₹${Math.round(summary.total_gains).toLocaleString()}</span>
                 </div>
                 <div class="metric">
-                    <span class="metric-label">Expected CAGR</span>
-                    <span class="metric-value positive">${summary.cagr}%</span>
+                    <span class="metric-label">Achieved CAGR</span>
+                    <span class="metric-value positive">${summary.achieved_cagr.toFixed(1)}%</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Money Multiplier</span>
+                    <span class="metric-value positive">${summary.money_multiplier.toFixed(2)}x</span>
                 </div>
             `;
 
@@ -378,8 +382,9 @@
                         <div class="portfolio-sector">${stock.sector}</div>
                     </div>
                     <div>
-                        <div class="portfolio-allocation">${(stock.allocation * 100).toFixed(1)}%</div>
-                        <div style="color: #6b7280; font-size: 0.9rem;">₹${Math.round(stock.amount).toLocaleString()}</div>
+                        <div class="portfolio-allocation">${(stock.weight * 100).toFixed(1)}%</div>
+                        <div style="color: #6b7280; font-size: 0.9rem;">₹${Math.round(stock.monthly_allocation).toLocaleString()}/month</div>
+                        <div style="color: #9333ea; font-size: 0.8rem;">PEG: ${stock.peg_ratio.toFixed(2)}</div>
                     </div>
                 </div>
             `).join('');
@@ -390,20 +395,30 @@
             const rationale = data.selection_rationale;
             document.getElementById('selectionRationale').innerHTML = `
                 <div class="metric">
-                    <span class="metric-label">Algorithm</span>
-                    <span class="metric-value">${rationale.algorithm}</span>
+                    <span class="metric-label">Selection Method</span>
+                    <span class="metric-value">${rationale.selection_method}</span>
                 </div>
                 <div class="metric">
-                    <span class="metric-label">Risk Level</span>
-                    <span class="metric-value">${rationale.risk_level}</span>
+                    <span class="metric-label">Stocks Selected</span>
+                    <span class="metric-value">${rationale.stocks_selected} of ${rationale.total_universe}</span>
                 </div>
                 <div class="metric">
-                    <span class="metric-label">Diversification Score</span>
-                    <span class="metric-value">${rationale.diversification_score}/100</span>
+                    <span class="metric-label">Sectors Covered</span>
+                    <span class="metric-value">${rationale.sectors_available}</span>
                 </div>
                 <div class="metric">
-                    <span class="metric-label">Sectors</span>
-                    <span class="metric-value">${rationale.sectors_selected.join(', ')}</span>
+                    <span class="metric-label">Achieved CAGR</span>
+                    <span class="metric-value positive">${rationale.achieved_cagr}</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Diversification</span>
+                    <span class="metric-value">${rationale.diversification_approach}</span>
+                </div>
+                <div style="margin-top: 15px;">
+                    <strong>Selection Criteria:</strong>
+                    <ul style="margin: 10px 0; padding-left: 20px;">
+                        ${rationale.selection_criteria.map(criteria => `<li>${criteria}</li>`).join('')}
+                    </ul>
                 </div>
             `;
 
